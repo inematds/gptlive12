@@ -14,7 +14,7 @@ gptlive12/
 │   ├── receitas.py      8 usos × PT/EN/ES: prompt, cámara, precaución, backend
 │   ├── conferir.py      puntuación de 0 a 5 del prompt de sesión (palabras en PT/EN/ES)
 │   └── sessao.py        construye y valida el objeto session
-├── tests/test_kit.py    23 pruebas
+├── tests/test_kit.py    24 pruebas
 ├── exemplos/app-web/    server.mjs + index.html + package.json
 └── docs/                precos.md, dicas.md, aplicacoes.md
 ```
@@ -25,7 +25,7 @@ gptlive12/
 
 Prompt para el agente:
 ```text
-Crea kit/precos.py con la tabla de GPT-Live-1.2 (US$ por minuto: audio 0.05, vídeo 0.07, standby 0.02; cobro por segundo) y de los modelos de backend (US$ por 1M de tokens, contexto corto: gpt-6-luna 0.05/0.25, gpt-6.1-terra 0.50/2.50, gpt-6.2-sol 1.00/5.00, gpt-6.3-astra 4.00/20.00). Al principio, incluye la URL de la página de precios y la fecha de consulta.
+Crea kit/precos.py con la tabla de GPT-Live-1.2 (US$ por minuto: audio 0.05, vídeo 0.07, standby 0.02; cobro por segundo) y de los modelos de backend (US$ por 1M de tokens, contexto corto: gpt-6-luna 0.10/0.50, gpt-6.1-terra 1.00/5.00, gpt-6-sol 2.00/10.00, gpt-6.3-astra 8.00/40.00). Al principio, incluye la URL de la página de precios y la fecha de consulta.
 ```
 
 ## Paso 2 — La calculadora
@@ -63,7 +63,7 @@ Prueba local sin clave: `node --check server.mjs` y la prueba `Exemplo` del kit.
 ## Paso 7 — Ejecutar todo
 
 ```bash
-python3 -m unittest discover -s tests      # Se ejecutaron 23 pruebas … OK
+python3 -m unittest discover -s tests      # Se ejecutaron 24 pruebas … OK
 python3 -m kit custo --cenario todos
 python3 -m kit sessao treino --saida exemplos/app-web/sessao.json
 cd exemplos/app-web && npm install && OPENAI_API_KEY=… node server.mjs

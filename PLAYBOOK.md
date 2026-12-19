@@ -14,7 +14,7 @@ gptlive12/
 │   ├── receitas.py      8 usos × PT/EN/ES: prompt, câmera, cuidado, backend
 │   ├── conferir.py      nota 0–5 do prompt de sessão (palavras PT/EN/ES)
 │   └── sessao.py        monta e valida o objeto session
-├── tests/test_kit.py    23 testes
+├── tests/test_kit.py    24 testes
 ├── exemplos/app-web/    server.mjs + index.html + package.json
 └── docs/                precos.md, dicas.md, aplicacoes.md
 ```
@@ -25,7 +25,7 @@ gptlive12/
 
 Prompt para o agente:
 ```text
-Crie kit/precos.py com a tabela do GPT-Live-1.2 (US$ por minuto: audio 0.05, video 0.07, standby 0.02; cobrança por segundo) e dos modelos de backend (US$ por 1M tokens, contexto curto: gpt-6-luna 0.05/0.25, gpt-6.1-terra 0.50/2.50, gpt-6.2-sol 1.00/5.00, gpt-6.3-astra 4.00/20.00). No topo, a URL da página de preços e a data da consulta.
+Crie kit/precos.py com a tabela do GPT-Live-1.2 (US$ por minuto: audio 0.05, video 0.07, standby 0.02; cobrança por segundo) e dos modelos de backend (US$ por 1M tokens, contexto curto: gpt-6-luna 0.10/0.50, gpt-6.1-terra 1.00/5.00, gpt-6-sol 2.00/10.00, gpt-6.3-astra 8.00/40.00). No topo, a URL da página de preços e a data da consulta.
 ```
 
 ## Passo 2 — A calculadora
@@ -63,7 +63,7 @@ Teste local sem chave: `node --check server.mjs` e o teste `Exemplo` do kit. Com
 ## Passo 7 — Rodar tudo
 
 ```bash
-python3 -m unittest discover -s tests      # Ran 23 tests … OK
+python3 -m unittest discover -s tests      # Ran 24 tests … OK
 python3 -m kit custo --cenario todos
 python3 -m kit sessao treino --saida exemplos/app-web/sessao.json
 cd exemplos/app-web && npm install && OPENAI_API_KEY=… node server.mjs

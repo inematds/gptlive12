@@ -36,14 +36,14 @@ class Custo(unittest.TestCase):
         r = custo.calcular(custo.Sessao(min_video=5, backend="gpt-6-luna",
                                         tokens_entrada=1_000_000, tokens_saida=1_000_000))
         self.assertAlmostEqual(r["live_por_sessao"], 0.35)
-        self.assertAlmostEqual(r["backend_por_sessao"], 0.30)
-        self.assertAlmostEqual(r["total"], 0.65)
+        self.assertAlmostEqual(r["backend_por_sessao"], 0.60)  # tabela Standard: 0,10 + 0,50
+        self.assertAlmostEqual(r["total"], 0.95)
 
     def test_suporte_mil_chamadas(self):
         _, s = custo.CENARIOS["suporte"]
         r = custo.calcular(s)
         self.assertAlmostEqual(r["live_por_sessao"] * 1000, 350.0)
-        self.assertGreater(r["total"], 350.0)
+        self.assertAlmostEqual(r["total"], 353.0)
 
     def test_erros(self):
         with self.assertRaises(ValueError):
@@ -60,6 +60,13 @@ class Custo(unittest.TestCase):
         out = rodar("custo", "--cenario", "todos")
         self.assertIn("US$ 4,20", out)
         self.assertIn("backend é à parte", out)
+
+
+class Precos(unittest.TestCase):
+    def test_backend_e_a_tabela_standard_nao_a_batch(self):
+        from kit.precos import BACKEND
+        self.assertEqual(BACKEND["gpt-6-luna"], {"entrada": 0.10, "saida": 0.50})
+        self.assertEqual(BACKEND["gpt-6.3-astra"], {"entrada": 8.00, "saida": 40.00})
 
 
 class Receitas(unittest.TestCase):

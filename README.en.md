@@ -54,7 +54,7 @@ Usage in the ChatGPT app is covered by your plan. The rates come from the offici
 | # | Step | Command / what happens | Who |
 |---|---|---|---|
 | 1 | Download the kit | `git clone https://github.com/inematds/gptlive12 && cd gptlive12` | 🧠 or 🤖 |
-| 2 | Run the tests | `python3 -m unittest discover -s tests` → `Ran 23 tests … OK` | ⚙️ |
+| 2 | Run the tests | `python3 -m unittest discover -s tests` → `Ran 24 tests … OK` | ⚙️ |
 | 3 | Choose a recipe | `python3 -m kit receitas` and `python3 -m kit receita conserto` | 🧠 |
 | 4 | Check your prompt | `python3 -m kit conferir "<prompt>"` → score of 5/5 | ⚙️ |
 | 5 | Check the cost | `python3 -m kit custo --video 20 --backend gpt-6-luna --tokens-entrada 40000 --tokens-saida 4000` | ⚙️ |
@@ -73,7 +73,7 @@ Usage in the ChatGPT app is covered by your plan. The rates come from the offici
 
 ### What we tested
 
-- We ran all 23 kit tests, checked the cost calculations, tried the prompt checker in all three languages with valid, invalid, and
+- We ran all 24 kit tests, checked the cost calculations, tried the prompt checker in all three languages with valid, invalid, and
   rephrased valid prompts, and checked the web example's syntax (`node --check`).
 - **A live GPT-Live conversation remains untested.** We made no calls to the OpenAI API. The web example follows the official
   WebRTC guide as of December 19, 2026, and you'll be the first to run it with an API key. If the API changes, follow the official guide.

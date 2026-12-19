@@ -10,7 +10,7 @@ from .receitas import receita, texto
 
 MODELO = "gpt-live-1.2"
 EAGERNESS = ("low", "medium", "high")
-BACKENDS_RESPONSES = ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra")
+BACKENDS_RESPONSES = ("gpt-6-luna", "gpt-6.1-terra", "gpt-6-sol", "gpt-6.2-sol", "gpt-6.3-astra")
 
 BACKEND_INSTRUCOES = {
     "pt": "Responda curto, para ser falado. Use web_search quando precisar de fato atual. Se não tiver certeza, diga.",

@@ -18,14 +18,16 @@ Tabela oficial (https://developers.openai.com/api/docs/pricing, consultada em 19
 - **No app do ChatGPT** não há cobrança por minuto: entra no seu plano. A OpenAI diz que ligar o vídeo não gasta a
   cota mais rápido no Plus, Pro e Business.
 
-## Backend (por 1 milhão de tokens, contexto curto, tabela oficial)
+## Backend (por 1 milhão de tokens, contexto curto, tabela oficial STANDARD)
+
+É o preço normal. A tabela Batch, que custa a metade, é para processamento em lote e não vale para conversa ao vivo.
 
 | Modelo | Entrada | Saída | Para quê |
 |---|---|---|---|
-| gpt-6-luna | US$ 0,05 | US$ 0,25 | o guia oficial sugere começar por ele (busca, consulta rápida) |
-| gpt-6.1-terra | US$ 0,50 | US$ 2,50 | intermediário |
-| gpt-6.2-sol | US$ 1,00 | US$ 5,00 | tarefas mais complexas |
-| gpt-6.3-astra | US$ 4,00 | US$ 20,00 | o mais forte |
+| gpt-6-luna | US$ 0,10 | US$ 0,50 | o guia oficial sugere começar por ele (busca, consulta rápida) |
+| gpt-6.1-terra | US$ 1,00 | US$ 5,00 | intermediário |
+| gpt-6-sol | US$ 2,00 | US$ 10,00 | tarefas mais complexas |
+| gpt-6.3-astra | US$ 8,00 | US$ 40,00 | o mais forte |
 
 ## Contas prontas (`python3 -m kit custo --cenario todos`)
 
@@ -34,8 +36,8 @@ Tabela oficial (https://developers.openai.com/api/docs/pricing, consultada em 19
 | Personal trainer, 1 h de câmera | 60 × 0,07 | US$ 4,20 |
 | Aula de violão, 30 min vídeo + 10 min áudio | 2,10 + 0,50 | US$ 2,60 |
 | Plantão de 10 min: 4 ativos com vídeo + 6 em standby | 0,28 + 0,12 | US$ 0,40 (contra 0,70 tudo ativo) |
-| Suporte por vídeo, 1.000 chamadas de 5 min | 5.000 × 0,07 = 350 + backend luna | ~US$ 351,50 |
-| Treino de entrevista, 45 min só áudio + avaliação no sol | 2,25 + 0,09 | ~US$ 2,34 |
+| Suporte por vídeo, 1.000 chamadas de 5 min | 5.000 × 0,07 = 350 + backend luna | ~US$ 353,00 |
+| Treino de entrevista, 45 min só áudio + avaliação no sol | 2,25 + 0,18 | ~US$ 2,43 |
 
 Os tokens do backend nos cenários são estimativa nossa para mostrar a ordem de grandeza; meça os seus no evento de uso
 final da sessão (`session.closed` traz `usage`).

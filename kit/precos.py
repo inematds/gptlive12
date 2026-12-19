@@ -16,12 +16,14 @@ LIVE = {
     }
 }
 
-# US$ por 1 milhão de tokens, faixa "short" (contexto curto), Standard.
+# US$ por 1 milhão de tokens, faixa "short" (contexto curto), tabela STANDARD
+# (não a Batch, que é processamento em lote e custa a metade: não vale para conversa ao vivo).
 BACKEND = {
-    "gpt-6-luna": {"entrada": 0.05, "saida": 0.25},
-    "gpt-6.1-terra": {"entrada": 0.50, "saida": 2.50},
-    "gpt-6.2-sol": {"entrada": 1.00, "saida": 5.00},
-    "gpt-6.3-astra": {"entrada": 4.00, "saida": 20.00},
+    "gpt-6-luna": {"entrada": 0.10, "saida": 0.50},
+    "gpt-6.1-terra": {"entrada": 1.00, "saida": 5.00},
+    "gpt-6-sol": {"entrada": 2.00, "saida": 10.00},
+    "gpt-6.2-sol": {"entrada": 2.00, "saida": 10.00},
+    "gpt-6.3-astra": {"entrada": 8.00, "saida": 40.00},
 }
 
 # Ao criar a sessão WebRTC, 15 s de voz são cobrados na inicialização e creditados

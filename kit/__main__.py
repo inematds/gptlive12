@@ -94,7 +94,7 @@ def main(argv=None):
     c.add_argument("--video", type=float, default=0, help="minutos ativos com vídeo")
     c.add_argument("--audio", type=float, default=0, help="minutos ativos só áudio")
     c.add_argument("--standby", type=float, default=0, help="minutos em standby")
-    c.add_argument("--backend", default="", help="gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.3-astra")
+    c.add_argument("--backend", default="", help="gpt-6-luna, gpt-6.1-terra, gpt-6-sol, gpt-6.2-sol, gpt-6.3-astra")
     c.add_argument("--tokens-entrada", type=int, default=0)
     c.add_argument("--tokens-saida", type=int, default=0)
     c.add_argument("--sessoes", type=int, default=1)

@@ -64,7 +64,7 @@ CENARIOS = {
     "plantao": ("Plantão: 10 min, 4 min de vídeo ativo e 6 min em standby",
                 Sessao(min_video=4, min_standby=6)),
     "entrevista": ("Treino de entrevista: 45 min só áudio, backend sol avalia no fim",
-                   Sessao(min_audio=45, backend="gpt-6.2-sol", tokens_entrada=60_000, tokens_saida=6_000)),
+                   Sessao(min_audio=45, backend="gpt-6-sol", tokens_entrada=60_000, tokens_saida=6_000)),
 }
 
 

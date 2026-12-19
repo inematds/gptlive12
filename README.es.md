@@ -54,7 +54,7 @@ En la app de ChatGPT, el uso está incluido en el plan. La fuente es la página 
 | # | Paso | Comando / qué ocurre | Quién |
 |---|---|---|---|
 | 1 | Descargar el kit | `git clone https://github.com/inematds/gptlive12 && cd gptlive12` | 🧠 o 🤖 |
-| 2 | Ejecutar las pruebas | `python3 -m unittest discover -s tests` → `Ran 23 tests … OK` | ⚙️ |
+| 2 | Ejecutar las pruebas | `python3 -m unittest discover -s tests` → `Ran 24 tests … OK` | ⚙️ |
 | 3 | Elegir la receta | `python3 -m kit receitas` y `python3 -m kit receita conserto` | 🧠 |
 | 4 | Evaluar tu prompt | `python3 -m kit conferir "<prompt>"` → puntuación de 5/5 | ⚙️ |
 | 5 | Consultar el coste | `python3 -m kit custo --video 20 --backend gpt-6-luna --tokens-entrada 40000 --tokens-saida 4000` | ⚙️ |
@@ -73,7 +73,7 @@ En la app de ChatGPT, el uso está incluido en el plan. La fuente es la página 
 
 ### Alcance de las pruebas
 
-- Probamos todo el kit (23 pruebas), los cálculos de costes, el evaluador en los tres idiomas (con prompts correctos, incorrectos y correctos
+- Probamos todo el kit (24 pruebas), los cálculos de costes, el evaluador en los tres idiomas (con prompts correctos, incorrectos y correctos
   redactados de otra forma) y la sintaxis del ejemplo web (`node --check`).
 - **Quedó pendiente probar la conversación con GPT-Live.** El ejemplo web sigue la guía oficial de
   WebRTC (19/12/2026) y serás la primera persona en ejecutarlo con una clave. Las pruebas se hicieron sin llamar a la API de OpenAI. Si la API cambia, prevalece la guía oficial.
