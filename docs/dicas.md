@@ -28,7 +28,6 @@ movimento ("pare, essa não valeu") em vez de esperar você terminar.
 - **Papel parado e perto** (20–30 cm). Texto pequeno ele pode ler errado (aviso da OpenAI).
 - **Apoie o celular** (suporte, pilha de livros, copo): mãos livres é o ponto todo.
 - **Câmera traseira** para mostrar objetos; frontal para corpo e postura.
-- Espelhado? A câmera frontal mostra invertido para você, mas o modelo lê o texto normal.
 
 ## Velocidade
 
@@ -36,7 +35,7 @@ movimento ("pare, essa não valeu") em vez de esperar você terminar.
   padrão; `high` responde mais cedo (contagem, sim/não). Só muda com sessão nova.
 - Para falar mais rápido ou mais devagar, peça no prompt ("fale rápido, frases de até 6 palavras").
 - Existe atraso. Para coisa que dura menos de um segundo (dedos trocando rápido, lance de jogo), ele pode ficar para trás
-  ou perder o movimento. Narração esportiva ao vivo, por exemplo, sai atrasada.
+  ou perder o movimento (a OpenAI avisa que ele pode perder movimentos rápidos).
 
 ## Onde NÃO confiar
 
