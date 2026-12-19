@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gptlive12 — a IA que te vê, te ouve e fala junto (GPT-Live-1.2)</title>
+<meta name="description" content="Você ganha uma IA que olha a sua câmera e corrige na hora. Receitas prontas para o ChatGPT, dicas, formatos de app e o preço real do GPT-Live-1.2. Grátis.">
+<meta property="og:title" content="A IA agora te vê: o kit gptlive12 dá prompt e preço">
+<meta property="og:description" content="Receitas para colar no ChatGPT, dicas de câmera e o preço real do GPT-Live-1.2. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/gptlive12/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/gptlive12/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/gptlive12/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/gptlive12/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas e peças deste guia */
+@media (max-width:1180px){.menu{display:none}}
+.fontes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.fontes .bloco p + p{margin-top:10px;font-size:.93rem}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rec .area{font:600 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rec h3{font-size:1.25rem;font-weight:800}
+.rec-info{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.93rem;color:var(--mut)}
+.rec-info b{color:var(--txt);font-weight:600}
+.rec-ped{margin-top:auto}
+.rec-ped .pedido-barra{padding:8px 10px 8px 14px}
+.rec-ped .pedido-barra .btn{min-height:38px;padding:.35em .9em;font-size:.9rem}
+.rec-ped pre{font-size:.84rem;padding:14px}
+.tres-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.dica-l{margin:0;padding-left:1.2em;display:grid;gap:9px;font-size:.95rem;color:var(--mut)}
+.dica-l b{color:var(--txt);font-weight:600}
+.bloco.ruim{border-color:var(--bad)}.bloco.ruim h3{color:var(--bad)}
+.bloco.bom2{border-color:var(--ok)}.bloco.bom2 h3{color:var(--ok)}
+.tab-tit{font-size:1.25rem;font-weight:800;margin:40px 0 8px}
+#precos .duas{margin-top:24px}
+/* cena 1: celular */
+.fx-fone{margin:0 auto;max-width:230px;border:2px solid var(--dash);border-radius:26px;padding:22px 14px;display:grid;gap:10px;background:var(--card)}
+.fx-pass{display:flex;gap:10px;align-items:center;font:600 .88rem Sora,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fx-pass i{font-style:normal;flex:none;width:22px;height:22px;border-radius:6px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:.78rem}
+.fx-pass.cur{border-color:var(--amb)}
+.fx-fala{background:#1f2c33;color:#e9edef;border-radius:12px 12px 12px 4px;padding:9px 11px;font-size:.9rem}
+.fx-rod{margin-top:12px;text-align:center;font:600 .82rem Sora,sans-serif;color:var(--mut)}
+/* cena 2: fluxo da página web */
+.fx-fluxo{display:grid;gap:6px;justify-items:center}
+.fx-cx{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);display:flex;justify-content:space-between;gap:10px;font-size:.86rem}
+.fx-cx b{font-family:Sora,sans-serif}.fx-cx span{color:var(--mut);text-align:right}
+.fx-cx.srv{border-color:var(--amb)}.fx-cx.ia{border-color:var(--ok)}
+.fx-seta{font:700 1.1rem Sora,sans-serif;color:var(--amb-t);line-height:1}
+.fx-volta{margin-top:6px;font:600 .84rem Sora,sans-serif;color:var(--ok)}
+/* cena 3: taxímetro */
+.fx-taxa{display:grid;gap:12px}
+.fx-lin{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.85rem}
+.fx-lin i{display:block;height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.fx-lin i::after{content:"";position:absolute;inset:0;width:0;background:var(--fill);transition:width .6s}
+.fx-lin.on i::after{width:var(--w)}
+.fx-lin b{font:700 .82rem Sora,sans-serif;text-align:right;white-space:nowrap}
+.fx-lin.cur{color:var(--amb-t)}
+/* cena 4: duas raias de fala */
+.fx-onda{display:grid;gap:12px}
+.fx-raia{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;font:600 .84rem Sora,sans-serif}
+.fx-trilho{position:relative;height:26px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.fx-trilho i{position:absolute;top:4px;bottom:4px;left:var(--x);width:var(--w);border-radius:5px;background:var(--fill)}
+.fx-trilho.ia i{background:var(--ok)}
+@media (max-width:900px){.fontes,.recs,.tres-b{grid-template-columns:1fr}}
+@media (max-width:480px){.fx-lin{grid-template-columns:92px minmax(0,1fr) auto;font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎥 gptlive12</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#receitas">Receitas</a><a href="#dicas">Dicas</a><a href="#jeitos">Formatos</a><a href="#precos">Preço</a><a href="#comecar">Na prática</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">gptlive12</span> <span class="esp">GPT-Live-1.2: voz e câmera ao vivo</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">A IA agora te vê.</span> <span class="l">Ela ouve enquanto fala.</span> <span class="l"><em>O kit dá prompt e preço.</em></span></span>
+</h1>
+<p class="lead">Desde 18/12/2026, o GPT-Live-1.2 da OpenAI conversa por voz e olha a sua câmera ao mesmo tempo, e pode te corrigir no meio do agachamento ou do conserto. O kit gptlive12 traz as receitas para colar no ChatGPT, as dicas que deixam a IA rigorosa, os formatos para pôr no seu app e o preço real.</p>
+</div>
+<figure class="f2"><img alt="Banner: a IA que te vê. Celular apoiado mostrando a câmera ao vivo de uma torneira, com ondas de voz nos dois sentidos." height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#receitas">Ver as 8 receitas</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. No celular, é só copiar uma receita e colar no ChatGPT.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Câmera no app do ChatGPT: planos Plus e Pro, no iOS e no Android. Free e Go: só voz.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Preço oficial, conferido em 19/12/2026: US$ 0,07 o minuto com vídeo, mais o backend (o modelo que pensa por trás).</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Robô humanoide de visor escuro com uma lente de câmera no rosto, numa sala clara." height="734" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer uma IA que olhe o que você está fazendo e corrija na hora, com as suas mãos livres.</strong> O kit gratuito gptlive12 traz quatro coisas para o GPT-Live-1.2, o modelo de voz que a OpenAI lançou em 18/12/2026:</p>
+<ul class="tres-j">
+<li><b>oito receitas</b> prontas para colar no ChatGPT: treino, violão, desenho, leitura, conserto, cozinha, suporte e entrevista;</li>
+<li><b>as dicas</b> de prompt, câmera e velocidade que fazem a IA corrigir de verdade;</li>
+<li><b>quatro formatos</b> para levar isso ao seu app, ao seu site ou ao telefone;</li>
+<li><b>o preço real</b>, com a tabela oficial e o backend (o modelo que pensa e pesquisa por trás da voz) à parte.</li>
+</ul>
+<p class="mut">Tudo sai da documentação oficial da OpenAI; o kit não é oficial. No celular, basta copiar e colar.</p>
+<h2 style="margin-top:44px">O que é full duplex</h2>
+<p class="sub">A voz das IAs funcionava em turnos: você fala, para, e ela responde. O GPT-Live é full duplex: ouve enquanto fala, como numa ligação. A novidade da versão 1.2 é que ele também vê a sua câmera ou a sua tela durante a conversa.</p>
+<div class="duas">
+<div class="bloco"><h3>Walkie-talkie: antes</h3><p class="mut">Aperta, fala, solta. Um fala por vez. Para corrigir, a IA espera você terminar.</p></div>
+<div class="bloco"><h3>Telefone: agora</h3><p class="mut">Os dois falam e ouvem ao mesmo tempo. A IA pode dizer "pare" no meio do seu movimento, olhando o que você faz.</p></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é a diferença entre mandar a lição para o professor corrigir depois e ter o professor ao seu lado, olhando o caderno enquanto você escreve.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mulher de cabelo cacheado sorrindo na sala depois de um exercício, com o celular apoiado num banquinho filmando o treino." class="quem-img" height="507" loading="lazy" src="assets/quem-casa.jpg" width="760"/>
+<h3>Você treina ou aprende sozinho em casa</h3>
+<p>Agachamento, violão, desenho. Você quer alguém que conte, olhe e diga na hora o que corrigir, sem pagar aula toda semana.</p>
+<p class="usa">Usa: <b>as receitas de treino, violão e desenho</b></p></article>
+<article class="pub"><img alt="Homem grisalho embaixo da pia da cozinha com uma chave inglesa, e o celular apoiado ao lado filmando o cano." class="quem-img" height="507" loading="lazy" src="assets/quem-maos.jpg" width="760"/>
+<h3>Você resolve coisas com as mãos ocupadas</h3>
+<p>Conserto em casa, receita no fogão, rótulo de letra miúda. Você quer um passo de cada vez, sem largar a ferramenta para ler a tela.</p>
+<p class="usa">Usa: <b>as receitas de conserto, cozinha e leitura</b></p></article>
+<article class="pub"><img alt="Mulher de blazer bege no escritório, ao lado de um notebook e de um celular num suporte." class="quem-img" height="507" loading="lazy" src="assets/quem-servico.jpg" width="760"/>
+<h3>Você quer oferecer isso aos seus clientes</h3>
+<p>Suporte por vídeo, aula, atendimento. Você quer saber como pôr a IA no seu site ou app e quanto vai pagar por cliente.</p>
+<p class="usa">Usa: <b>os formatos e a tabela de preço</b></p></article>
+</div>
+</div></section>
+
+<section id="base"><div class="wrap">
+<p class="kicker">De onde vem</p>
+<h2>Da documentação oficial da OpenAI</h2>
+<p class="sub">Cada número desta página tem fonte. Páginas consultadas em 19/12/2026.</p>
+<div class="fontes">
+<div class="bloco"><h3>A página do modelo</h3><p class="mut">"Full duplex" com vídeo ao vivo: entra áudio, texto e vídeo; sai áudio e texto. A câmera liga e desliga durante a conversa, sem recomeçar.</p><p><a href="https://developers.openai.com/api/docs/models/gpt-live-1.2" target="_blank" rel="noopener">developers.openai.com · gpt-live-1.2</a></p></div>
+<div class="bloco"><h3>A página de preços</h3><p class="mut">US$ 0,05 o minuto só com voz, US$ 0,07 com vídeo e US$ 0,02 em espera. Cobra por segundo; o backend é cobrado à parte.</p><p><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">developers.openai.com · pricing</a></p></div>
+<div class="bloco"><h3>Os guias oficiais</h3><p class="mut">Como ligar câmera e microfone pela internet, por que o prompt da conversa deve ser curto, como passar a pergunta difícil para o backend e o que conta como tempo pago. E a regra: permissões, confirmações e registros ficam com o seu app.</p><p><a href="https://developers.openai.com/api/docs/guides/" target="_blank" rel="noopener">developers.openai.com · guides</a></p></div>
+<div class="bloco"><h3>As notas do ChatGPT de 18/12/2026</h3><p class="mut">O Live 1.2 chegou à voz do ChatGPT. Free e Go: só áudio. Plus e Pro: câmera ou tela durante a conversa, só nos apps de iOS e Android.</p><p><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">help.openai.com · release notes</a></p></div>
+</div>
+<p class="analogia"><b>O que é nosso:</b> as receitas, o conferidor de prompt e as contas. O kit não é oficial da OpenAI. Testamos o kit no computador, sem internet; não testamos a conversa com o GPT-Live, porque não chamamos a API. Se a documentação mudar, vale a documentação.</p>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner: a IA que te vê e fala junto, com seis cartões: receitas, prompt, câmera, formatos, preço e onde não confiar." height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Uma conversa ao vivo, em 5 passos</h2>
+<p class="sub">No celular, você faz os passos 1, 2, 3 e 5. A IA faz o 4.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Escolha a receita</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Pegue uma das oito receitas abaixo ou peça para a sua IA escrever uma nova com o pedido de "Na prática".</p></div>
+<p class="porque"><span>Por quê</span> O prompt (o texto de instrução) decide quando a IA corrige e quando fica quieta.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Apoie o celular e enquadre</h3></header>
+<div class="quem"><span class="tag">Você</span><p>O que importa aparece inteiro na tela, com luz de frente e nada na frente. As mãos ficam livres.</p></div>
+<p class="porque"><span>Por quê</span> Ela só corrige o que enxerga.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Abra a voz, ligue a câmera, cole a receita</h3></header>
+<div class="quem"><span class="tag">Você</span><p>No app do ChatGPT, comece uma conversa de voz e toque no ícone de vídeo. Cole a receita como a primeira fala.</p></div>
+<p class="porque"><span>Por quê</span> As regras valem desde o primeiro minuto.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Ela acompanha e corta na hora</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Olha, ouve e fala ao mesmo tempo. Se você erra, ela interrompe no meio do movimento. Se não enxerga, pede para aproximar.</p></div>
+<p class="porque"><span>Por quê</span> É o full duplex: ela não precisa esperar você parar de falar.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Feche quando terminar</h3></header>
+<div class="quem"><span class="tag">Você</span><p>No celular, encerre a conversa.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>No seu app, ele fecha a sessão (cada conversa aberta) e guarda quanto ela gastou.</p></div>
+<p class="porque"><span>Por quê</span> No seu app, a conta corre enquanto a sessão estiver aberta.</p>
+</article>
+</div>
+</div></section>
+
+<section id="receitas"><div class="wrap">
+<p class="kicker">As 8 receitas</p>
+<h2>Copie, cole como primeira fala e comece</h2>
+<p class="sub">Cada receita tem as cinco partes que deixam a IA rigorosa: o papel, quando te interromper, quando esperar, o que fazer se não enxergar e o que nunca afirmar sem ver. O custo é o do seu app, pela tabela oficial; no app do ChatGPT, entra no seu plano.</p>
+<div class="recs">
+<article class="rec">
+<p class="area">Academia e saúde</p>
+<h3>Personal trainer</h3>
+<ul class="rec-info"><li><b>Câmera:</b> celular no chão ou na mesa, a 2–3 m, corpo inteiro no quadro, luz de frente.</li><li><b>Cuidado:</b> dor ou tontura, pare e procure um profissional.</li><li><b>No seu app:</b> 30 min de vídeo = US$ 2,10.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-treino">Copiar</button></div>
+<pre id="r-treino">Você é meu personal trainer. Conte em voz alta só as repetições completas. Se a postura sair errada ou eu fizer outro exercício, me interrompa na hora, diga o erro em até 8 palavras e o que corrigir. Enquanto eu estiver fazendo certo, fique em silêncio entre as contagens. Se não conseguir ver meu corpo inteiro, peça para eu me afastar ou mudar o ângulo. Se eu disser que sinto dor, mande parar e não insista; nunca diga que uma repetição contou se não viu.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Música</p>
+<h3>Professor de violão</h3>
+<ul class="rec-info"><li><b>Câmera:</b> de lado, mirando o braço do violão; a mão não pode tapar as cordas. Cadeira sem braço.</li><li><b>Cuidado:</b> um professor humano ainda corrige melhor.</li><li><b>No seu app:</b> 30 min de vídeo = US$ 2,10.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-instrumento">Copiar</button></div>
+<pre id="r-instrumento">Você é um professor de violão paciente. Ensine um acorde por vez: diga qual dedo, qual corda e qual casa, contando a corda mais grossa como a primeira de cima. Depois que eu tocar, diga se soou limpo ou abafado e qual dedo ajustar. Se eu puser um dedo na corda ou na casa errada, me interrompa na hora. Espere eu terminar de tocar antes de falar. Se a minha mão tapar as cordas ou o ângulo não deixar ver, diga que não consegue ver e peça outro ângulo; não confirme o acorde sem ver e ouvir.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Arte e escola</p>
+<h3>Aula de desenho</h3>
+<ul class="rec-info"><li><b>Câmera:</b> celular apontado para baixo, em cima da folha (suporte ou pilha de livros), luz sem a sombra da mão.</li><li><b>Cuidado:</b> diga o nível que você quer (realista, cartum).</li><li><b>No seu app:</b> 20 min de vídeo = US$ 1,40.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-desenho">Copiar</button></div>
+<pre id="r-desenho">Você é um professor de desenho exigente; quero um resultado realista. Dê um passo por vez, com forma e posição na folha. Depois de cada passo, olhe o papel e corrija na hora se a proporção ou a posição estiverem erradas, mesmo que eu não pergunte; se estiver ruim, mande apagar e refazer. Espere eu dizer 'pronto' antes do próximo passo. Se a folha estiver fora do quadro ou com sombra, peça para eu aproximar a câmera; não diga que está certo sem ver.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Acessibilidade e estudo</p>
+<h3>Ler página, rótulo ou gráfico</h3>
+<ul class="rec-info"><li><b>Câmera:</b> papel parado, perto (20–30 cm) e reto. Letra pequena: aproxime mais.</li><li><b>Cuidado:</b> dose de remédio e contrato, confira você mesmo.</li><li><b>No seu app:</b> 5 min de vídeo = US$ 0,35.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-leitura">Copiar</button></div>
+<pre id="r-leitura">Você é meu leitor. Quando eu mostrar uma página, leia só o que eu pedir (o texto em negrito, a tabela, os ingredientes) e explique gráficos em duas frases. Espere a página ficar parada e então leia; se eu trocar de página no meio, pare na hora e comece a nova. Se a letra estiver pequena, borrada ou cortada, diga que não consegue ler e peça para aproximar; nunca invente palavra que não viu. Em número de dose ou valor de dinheiro, repita o número e peça para eu conferir.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Casa e loja de material</p>
+<h3>Conserto em casa</h3>
+<ul class="rec-info"><li><b>Câmera:</b> celular apoiado perto da peça (pia, descarga, tomada desligada), com lanterna se estiver escuro.</li><li><b>Backend:</b> busca o manual, a peça certa e o preço.</li><li><b>Cuidado:</b> gás e eletricidade só com o registro ou o disjuntor desligado; na dúvida, um profissional.</li><li><b>No seu app:</b> 20 min de vídeo = US$ 1,40, mais o backend.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-conserto">Copiar</button></div>
+<pre id="r-conserto">Você é um técnico de manutenção que me guia enquanto minhas mãos estão ocupadas. Primeiro pergunte o problema e olhe a peça. Dê um passo por vez, curto, e espere eu dizer 'feito' antes do próximo. Se eu pegar a peça ou a ferramenta errada, me interrompa na hora. Se não conseguir ver a peça, peça para eu aproximar ou acender uma luz. Antes de qualquer passo com água, gás ou eletricidade, mande desligar o registro ou o disjuntor e peça para eu confirmar; não diga que um passo foi feito sem ver. Para manual, peça e preço, consulte o backend.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Alimentação</p>
+<h3>Ajudante de cozinha</h3>
+<ul class="rec-info"><li><b>Câmera:</b> celular em pé na bancada, longe do fogo e da água, mirando a tábua ou a panela.</li><li><b>Backend:</b> converte medidas e sugere troca de ingrediente.</li><li><b>Cuidado:</b> alergia, leia o rótulo você também; ponto da carne, use termômetro.</li><li><b>No seu app:</b> 40 min de vídeo = US$ 2,80, mais o backend.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-cozinha">Copiar</button></div>
+<pre id="r-cozinha">Você é um cozinheiro que me acompanha na receita que eu mostrar. Leia a receita quando eu segurar o papel e guarde os passos. Diga um passo por vez e espere eu dizer 'próximo'. Se eu pegar o ingrediente errado ou pular um passo, me interrompa na hora. Se não enxergar a panela ou o rótulo, peça para eu chegar mais perto. Não diga que algo está cozido só pela imagem: mande conferir com termômetro ou provar; alergênicos, peça para eu ler o rótulo.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Suporte técnico (no seu app)</p>
+<h3>Suporte por vídeo</h3>
+<ul class="rec-info"><li><b>Câmera:</b> o cliente mostra o aparelho ou a tela; o app pede a câmera traseira.</li><li><b>Backend:</b> consulta pedido e garantia e muda configuração, sempre com o "sim" do cliente.</li><li><b>Cuidado:</b> permissões, confirmação e registro ficam no seu sistema, não na IA (regra da OpenAI).</li><li><b>No seu app:</b> 5 min de vídeo = US$ 0,35, mais o backend.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-suporte">Copiar</button></div>
+<pre id="r-suporte">Você é o atendente de suporte da loja. Peça para o cliente mostrar o aparelho, a luz que pisca ou a tela com o erro. Diga um passo por vez e espere a resposta. Se ele for desligar algo errado, interrompa na hora. Se não der para ver o modelo ou a mensagem, peça para aproximar a câmera ou ler em voz alta. Para consultar pedido, garantia ou mudar configuração, use o backend e confirme com o cliente antes; nunca diga que o problema foi resolvido sem o cliente confirmar.</pre></div>
+</article>
+<article class="rec">
+<p class="area">Vendas, RH e cursos</p>
+<h3>Treino de entrevista ou venda</h3>
+<ul class="rec-info"><li><b>Câmera:</b> só a voz basta, e sai mais barato. Ligue a câmera se quiser retorno sobre postura e olhar.</li><li><b>Backend:</b> a avaliação final (nota, pontos fortes, o que treinar) pode ir para um modelo mais forte.</li><li><b>No seu app:</b> 45 min só de voz = US$ 2,25, mais o backend.</li></ul>
+<div class="pedido rec-ped"><div class="pedido-barra"><p>Receita para colar</p><button class="btn" type="button" data-copia="r-entrevista">Copiar</button></div>
+<pre id="r-entrevista">Você é um cliente difícil numa conversa de vendas (ou o recrutador, se eu pedir). Fique no papel até eu dizer 'fim do treino'. Deixe eu terminar de falar antes de responder; pausa minha não é fim de frase. Se eu prometer algo que não posso cumprir ou fugir da pergunta, me interrompa como um cliente real faria. Se não entender o que eu disse, peça para repetir; com a câmera ligada, se não conseguir ver meu rosto, diga. No fim, dê três pontos fortes e três para treinar, e nunca invente o que não ouviu.</pre></div>
+</article>
+</div>
+<p class="mut" style="margin-top:22px">Mais ideias no mesmo molde: inspeção de obra ou de carro com lista de itens, pronúncia de outro idioma, cuidado com plantas (mostre a folha), montagem de móvel (mostre a peça e o manual) e os primeiros passos de um app (compartilhe a tela).</p>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('[data-copia]'),function(b){
+    var o=b.textContent;
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-copia')).textContent;
+      function ok(){b.textContent=T.copiado;setTimeout(function(){b.textContent=o},2000)}
+      var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
+      a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+      var f=false;try{f=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(a);
+      if(f){ok()}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok)}
+    });
+  });
+})();
+</script>
+</div></section>
+
+<section id="dicas"><div class="wrap">
+<p class="kicker">Dicas</p>
+<h2>O que faz a IA corrigir você de verdade</h2>
+<p class="sub">O prompt manda no rigor. Se você não pedir para ser interrompido, não conte com isso.</p>
+<div class="duas">
+<div class="bloco ruim"><h3>Prompt fraco</h3><p class="mut">"Me ajude a desenhar."</p><p>Sem nível e sem regra: não diz quando corrigir nem o que fazer se ela não enxergar.</p></div>
+<div class="bloco bom2"><h3>Prompt forte</h3><p class="mut">"Quero um desenho realista. Corrija na hora se a proporção estiver errada; se estiver ruim, mande apagar e refazer. Espere eu dizer 'pronto'."</p><p>Nível, quando cortar e quando esperar.</p></div>
+</div>
+<div class="tres-b">
+<div class="bloco"><h3>O prompt</h3>
+<ol class="dica-l">
+<li><b>Dê um papel.</b> "Você é meu personal trainer" muda o vocabulário e o foco.</li>
+<li><b>Diga quando te interromper.</b> "Me interrompa na hora se a postura sair errada."</li>
+<li><b>Diga quando ficar quieta.</b> "Fique em silêncio enquanto eu faço certo" e "espere eu dizer pronto".</li>
+<li><b>Diga o que fazer sem enxergar.</b> "Peça para eu aproximar ou mudar o ângulo."</li>
+<li><b>Diga o que nunca afirmar.</b> "Nunca diga que um passo foi feito sem ver."</li>
+<li><b>Diga o nível.</b> Realista ou cartum, iniciante ou avançado.</li>
+<li><b>Seja curto.</b> O guia oficial pede o prompt da conversa curto; manual longo vai para o backend.</li>
+</ol></div>
+<div class="bloco"><h3>A câmera</h3>
+<ol class="dica-l">
+<li><b>Enquadre tudo.</b> O que importa aparece inteiro e sem nada na frente: mão sobre as cordas esconde o acorde.</li>
+<li><b>Luz de frente.</b> Sem a sombra da mão sobre o papel.</li>
+<li><b>Papel parado e perto,</b> a 20–30 cm.</li>
+<li><b>Apoie o celular</b> num suporte, numa pilha de livros ou num copo: mãos livres é o ponto todo.</li>
+<li><b>Traseira para objetos,</b> frontal para o corpo e a postura.</li>
+</ol></div>
+<div class="bloco"><h3>A velocidade</h3>
+<ol class="dica-l">
+<li><b>Peça o ritmo no prompt.</b> "Fale rápido, frases de até 6 palavras."</li>
+<li><b>No seu app, escolha quão cedo ela responde numa pausa:</b> baixa dá tempo para você terminar (entrevista, números ditados em partes); média é o padrão; alta responde logo (contagem, sim ou não). Só muda numa sessão nova.</li>
+<li><b>Movimento rápido demais ela pode perder.</b> Lance de jogo ou troca rápida de dedos não é o forte dela.</li>
+</ol></div>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Os 4 formatos</p>
+<h2>Do seu celular ao app dos seus clientes</h2>
+<p class="sub">O primeiro formato é para você usar hoje, sem programar. Os outros três são para quem quer pôr o GPT-Live no próprio produto e pagar por minuto.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>No app do ChatGPT</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fx-fone">
+<p class="fx-pass" data-at="1"><i>1</i>Abre a conversa de voz</p>
+<p class="fx-pass" data-at="2"><i>2</i>Toca no ícone de vídeo</p>
+<p class="fx-pass" data-at="3"><i>3</i>Cola a receita como 1ª fala</p>
+<p class="fx-fala" data-at="4">"Pare. Essa repetição não valeu."</p>
+</div>
+<p class="fx-rod" data-at="5">Paga: o seu plano (Plus ou Pro para a câmera)</p>
+</div>
+<div class="jl-txt">
+<p class="num">Formato 1</p>
+<h3>App do ChatGPT</h3>
+<p class="bom">Para você, hoje, sem programar.</p>
+<p>No iOS ou no Android, com o plano Plus ou Pro, você liga a câmera ou compartilha a tela durante a conversa de voz. No Free e no Go, o Live 1.2 funciona só na voz.</p>
+<p class="analogia"><b>Como no dia a dia:</b> uma chamada de vídeo com um amigo que entende do assunto. Só que o amigo segue as regras que você colou.</p>
+<ul class="chips"><li>sem programar</li><li>entra no plano</li><li>câmera só no celular</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Página web</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fx-fluxo">
+<div class="fx-cx" data-at="1"><b>Navegador do cliente</b><span>microfone + câmera</span></div>
+<div class="fx-seta" data-at="2">↓</div>
+<div class="fx-cx srv" data-at="2"><b>O seu servidor</b><span>a chave da API fica aqui</span></div>
+<div class="fx-seta" data-at="3">↓</div>
+<div class="fx-cx ia" data-at="3"><b>GPT-Live-1.2</b><span>ouve, vê e fala</span></div>
+<div class="fx-volta" data-at="4">↺ voz da IA + transcrição voltam para a tela</div>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Formato 2</p>
+<h3>Página web</h3>
+<p class="bom">Para o seu cliente, no navegador.</p>
+<p>O cliente abre o seu site e conversa com câmera e microfone. A ligação usa a mesma tecnologia das chamadas de vídeo do navegador (WebRTC). O kit traz uma página de exemplo com botão de câmera, transcrição e o custo correndo na tela.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a chave da API (a senha que o seu app usa para chamar a OpenAI) é a chave do cofre: fica no seu servidor, nunca na página que o cliente abre.</p>
+<ul class="chips"><li>paga por minuto</li><li>precisa de servidor</li><li>exemplo pronto no kit</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>App de celular: o que corre na conta</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fx-taxa">
+<div class="fx-lin" data-at="1"><span>Câmera ligada</span><i style="--w:100%"></i><b>US$ 0,07/min</b></div>
+<div class="fx-lin" data-at="2"><span>Câmera desligada</span><i style="--w:71%"></i><b>US$ 0,05/min</b></div>
+<div class="fx-lin" data-at="3"><span>Em espera (standby)</span><i style="--w:29%"></i><b>US$ 0,02/min</b></div>
+<div class="fx-lin" data-at="4"><span>Sessão fechada</span><i style="--w:0%"></i><b>US$ 0</b></div>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Formato 3</p>
+<h3>App de celular</h3>
+<p class="bom">Para o seu cliente, no app da sua marca.</p>
+<p>A mesma ligação da página web, dentro do seu app, com a câmera traseira para mostrar objetos. O seu app decide quando a câmera liga, quando a conversa entra em espera e quando fecha. Isso muda a conta.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o taxímetro. Parado no sinal ainda conta; só para quando a corrida acaba. Mutar o microfone não para a conta: fechar a sessão para.</p>
+<ul class="chips"><li>paga por minuto</li><li>câmera traseira</li><li>você controla o taxímetro</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Telefone: os dois falam juntos</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fx-onda">
+<div class="fx-raia"><span>Cliente</span><div class="fx-trilho"><i data-at="1" style="--x:0%;--w:38%"></i><i data-at="3" style="--x:55%;--w:30%"></i></div></div>
+<div class="fx-raia"><span>IA</span><div class="fx-trilho ia"><i data-at="2" style="--x:28%;--w:34%"></i><i data-at="3" style="--x:70%;--w:28%"></i></div></div>
+<p class="fx-rod" data-at="2">As falas se cruzam: ninguém espera a vez</p>
+<p class="fx-rod" data-at="4">Só voz, sem câmera · o seu sistema registra</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Formato 4</p>
+<h3>Telefone</h3>
+<p class="bom">Para quem liga para um número.</p>
+<p>A OpenAI liga o GPT-Live a linhas telefônicas pela internet (SIP), com parceiros de telefonia. Aqui é só voz: não há câmera numa ligação comum.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a central de atendimento que atende na hora e deixa você interromper, sem "digite 1".</p>
+<ul class="chips"><li>só voz</li><li>paga por minuto</li><li>parceiro de telefonia</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>App do ChatGPT</th><th>Página web</th><th>App de celular</th><th>Telefone</th></tr></thead>
+<tbody>
+<tr><th>Para quem</th><td>você</td><td>seu cliente, no navegador</td><td>seu cliente, no seu app</td><td>quem liga para um número</td></tr>
+<tr><th>Câmera</th><td>sim, no iOS e no Android (Plus e Pro)</td><td>sim</td><td>sim, inclusive a traseira</td><td>não</td></tr>
+<tr><th>Quem paga</th><td>o seu plano</td><td>você, por minuto</td><td>você, por minuto</td><td>você, por minuto</td></tr>
+<tr><th>Precisa programar</th><td>não</td><td>sim (o kit traz um exemplo)</td><td>sim</td><td>sim, com parceiro de telefonia</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="precos"><div class="wrap">
+<p class="kicker">Preço</p>
+<h2>Quanto custa de verdade</h2>
+<p class="sub">No app do ChatGPT, não há conta por minuto: entra no seu plano, e a OpenAI diz que ligar o vídeo não gasta a cota mais rápido no Plus e no Pro. A tabela abaixo é para quem põe o GPT-Live no próprio app e paga por uso. Página oficial de preços, consultada em 19/12/2026.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Estado da conversa</th><th>Por minuto</th><th>Por hora</th></tr></thead>
+<tbody>
+<tr><th>Ativa, só voz</th><td>US$ 0,05</td><td>US$ 3,00</td></tr>
+<tr><th>Ativa com vídeo (câmera ou tela)</th><td>US$ 0,07</td><td>US$ 4,20</td></tr>
+<tr><th>Em espera (standby)</th><td>US$ 0,02</td><td>US$ 1,20</td></tr>
+</tbody>
+</table>
+</div>
+<div class="duas">
+<div class="bloco"><h3>Leia antes do orçamento</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Cobra por segundo.</strong><span>Os US$ 0,07 são 0,05 de voz mais 0,02 de vídeo; os 2 centavos só correm com o vídeo ligado.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>O backend é à parte.</strong><span>Se a conversa passa a pergunta difícil para outro modelo ou faz uma busca na web, isso entra na conta desse modelo. Quem diz "7 centavos o minuto" sem o backend dá só parte do preço.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Mutar o microfone não para a conta.</strong><span>A sessão segue ativa. O silêncio antes do tempo de inatividade também conta, e a espera do backend pensando também.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Espera (standby) é configurada.</strong><span>O seu app pausa o processamento enquanto a pessoa não volta a falar, e o minuto cai para US$ 0,02.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Abrir a sessão não é custo extra.</strong><span>Ela cobra 15 segundos de voz no início e devolve esse valor depois que a conversa começa.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Como economizar</h3>
+<ol class="dica-l">
+<li><b>Câmera só quando precisa ver.</b> Liga para mostrar, desliga para conversar.</li>
+<li><b>Espera nas pausas longas,</b> como quando a pessoa vai buscar a ferramenta.</li>
+<li><b>Feche a sessão no fim.</b> Não deixe o app aberto contando.</li>
+<li><b>Prompt curto na conversa,</b> manual longo no backend mais barato.</li>
+<li><b>Só voz quando a imagem não muda nada,</b> como no treino de entrevista.</li>
+</ol></div>
+</div>
+<h3 class="tab-tit">O backend: preço por 1 milhão de tokens</h3>
+<p class="mut">Token é o pedaço de texto que a IA conta para cobrar; 1 milhão de tokens dá umas 750 mil palavras em inglês. Tabela oficial, contexto curto.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Modelo</th><th>Entrada</th><th>Saída</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><th>gpt-6-luna</th><td>US$ 0,05</td><td>US$ 0,25</td><td>o guia oficial sugere começar por ele: busca e consulta rápida</td></tr>
+<tr><th>gpt-6.1-terra</th><td>US$ 0,50</td><td>US$ 2,50</td><td>intermediário</td></tr>
+<tr><th>gpt-6.2-sol</th><td>US$ 1,00</td><td>US$ 5,00</td><td>tarefas mais complexas</td></tr>
+<tr><th>gpt-6.3-astra</th><td>US$ 4,00</td><td>US$ 20,00</td><td>o mais forte</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="tab-tit">Contas prontas</h3>
+<p class="mut">Os tokens do backend nestes exemplos são uma estimativa nossa, para mostrar a ordem de grandeza. No seu app, o gasto real aparece no fim de cada sessão.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Cenário</th><th>Conta</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Personal trainer, 1 h de câmera</th><td>60 × 0,07</td><td>US$ 4,20</td></tr>
+<tr><th>Aula de violão, 30 min com vídeo + 10 min só voz</th><td>2,10 + 0,50</td><td>US$ 2,60</td></tr>
+<tr><th>Plantão de 10 min: 4 ativos com vídeo + 6 em espera</th><td>0,28 + 0,12</td><td>US$ 0,40 (contra 0,70 tudo ativo)</td></tr>
+<tr><th>Suporte por vídeo, 1.000 chamadas de 5 min</th><td>5.000 × 0,07 = 350 + backend luna</td><td>cerca de US$ 351,50</td></tr>
+<tr><th>Treino de entrevista, 45 min só voz + avaliação no sol</th><td>2,25 + 0,09</td><td>cerca de US$ 2,34</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Três perguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Dá para confiar no que ela vê?</h3>
+<p class="sub">Para acompanhar, sim. Para decidir sozinha, não. A própria OpenAI avisa os limites.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que a OpenAI avisa</h3>
+<ul class="lista">
+<li><div><strong>Ela pode perder movimento rápido.</strong><span>O vídeo chega em quadros amostrados e reduzidos.</span></div></li>
+<li><div><strong>Ela pode ler errado texto pequeno,</strong><span>mesmo com a câmera em alta resolução.</span></div></li>
+<li><div><strong>Ela pode dizer que você fez um passo que pulou.</strong><span>Por isso as receitas mandam nunca confirmar sem ver.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Onde não usar sem alguém conferindo</h3>
+<ul class="lista">
+<li><div><strong>Gás, eletricidade, altura e carro.</strong><span>Use como ajudante; o passo de segurança é seu ou de um profissional.</span></div></li>
+<li><div><strong>Remédio e dose.</strong><span>Ela repete o número; você confere na bula ou com o médico.</span></div></li>
+<li><div><strong>Contrato, documento e dinheiro.</strong><span>Ela lê em voz alta; você confere o valor.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> um ajudante novo na obra. Ele segura a lanterna e lembra o próximo passo, mas quem confere o disjuntor é você.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Preciso pagar a API para usar?</h3>
+<p class="sub">Não, se for no celular. A API (a porta paga por uso que os programadores usam) só entra se você quiser pôr isso no seu app.</p>
+<div class="duas">
+<div class="bloco">
+<h3>No app do ChatGPT</h3>
+<p class="mut">Plus e Pro: câmera ou tela durante a conversa, só nos apps de iOS e Android. Free e Go: o Live 1.2 só na voz, também na web e no computador. Não há conta por minuto.</p>
+</div>
+<div class="bloco">
+<h3>No seu app</h3>
+<p class="mut">Você paga por segundo pela tabela acima, mais o backend. Precisa de uma chave da API da OpenAI e de um servidor; o kit traz a página de exemplo e as contas.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o plano do seu celular e a conta da empresa. No celular você usa dentro do plano; para atender clientes, a empresa paga cada minuto.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Ela substitui o professor ou o técnico?</h3>
+<p class="sub">Não. É um acompanhante barato para treinar entre uma aula e outra.</p>
+<div class="duas">
+<div class="bloco">
+<h3>A conta</h3>
+<p class="medido">No seu app, 1 hora com vídeo custa US$ 4,20, mais o backend. Um profissional cobrando US$ 50 a hora (valor de exemplo) custa US$ 50.</p>
+</div>
+<div class="bloco">
+<h3>O que a conta não mostra</h3>
+<p class="mut">O profissional enxerga o que a IA perde (movimento rápido, detalhe pequeno), corrige melhor e responde pelo que diz. A IA serve para você praticar sozinho com alguém olhando.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o espelho da academia que fala. Ajuda no treino; não substitui o treinador.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<p class="sub"><strong>Para o celular, só o app do ChatGPT.</strong> Para o seu app, veja a segunda parte da lista.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>O app do ChatGPT no iOS ou no Android.</strong><span>Plano Plus ou Pro para a câmera e a tela. No Free e no Go, só a voz.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Algo para apoiar o celular.</strong><span>Um suporte, uma pilha de livros ou um copo.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Para o seu app: uma chave da API e um servidor.</strong><span>A chave é paga por uso. O Claude Code ou o Codex (IAs que mexem em arquivos no seu computador, pedindo licença) montam o exemplo a partir do README.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Ser oficial.</strong><span>Ele segue a documentação da OpenAI, mas não é da OpenAI.</span></div></li>
+<li><div><strong>Que a conversa já foi testada.</strong><span>Testamos o kit (receitas, conferidor, contas). A conversa com o GPT-Live, não: não chamamos a API.</span></div></li>
+<li><div><strong>Preço fixo.</strong><span>A tabela foi conferida em 19/12/2026. Antes de fechar orçamento, confira a página oficial.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o ChatGPT, o Claude ou outra IA de texto.</p></li>
+<li><p>Cole o pedido e termine com o seu caso, por exemplo: "quero treinar violão sozinho".</p></li>
+<li><p>Leve o prompt que ela escrever para a conversa de voz do ChatGPT, ligue a câmera e cole como a primeira fala. Se preferir, use direto uma das oito receitas.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Use o kit gptlive12 (https://github.com/inematds/gptlive12) para me ajudar a montar uma conversa ao vivo com o GPT-Live-1.2 (voz + câmera). Primeiro me pergunte: o que eu quero que ele acompanhe, se precisa ver (câmera) ou só ouvir, e quão rigoroso ele deve ser. Depois escreva o prompt da sessão com cinco partes: o papel ("você é…"), quando me interromper, quando ficar quieto e esperar, o que fazer se não enxergar (pedir para aproximar ou mudar o ângulo) e o que nunca afirmar sem ver. Até 180 palavras. Diga onde pôr a câmera, qual speech_eagerness usar (low, medium ou high) e quanto custa por hora pela tabela oficial (US$ 0,05/min só áudio, 0,07/min com vídeo, 0,02/min em standby, backend à parte). Se você puder rodar programas aqui, baixe o kit e confira o prompt com o conferidor dele. Meu caso é:</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só usar, sem instalar nada?</h3><p class="mut">Use o app do ChatGPT no celular e uma das receitas desta página. Câmera e tela: Plus e Pro, no iOS e no Android (notas da OpenAI de 18/12/2026, conferidas em 19/12/2026). O que a câmera mostra vai para a OpenAI.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: o kit são textos e pequenos programas. O repositório é <a href="https://github.com/inematds/gptlive12" target="_blank" rel="noopener">github.com/inematds/gptlive12</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/gptlive12/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/gptlive12/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido no kit e nas fontes</h2>
+<div class="numeros">
+<div class="numero"><b>23 de 23</b><span>testes automáticos do kit passando em 19/12/2026 (Linux, Python 3.12): receitas, conferidor, contas e sessão.</span></div>
+<div class="numero"><b>24 de 24</b><span>receitas (8 usos × 3 idiomas) com nota 5 de 5 no conferidor do próprio kit. É a régua do kit, não um teste com o GPT-Live.</span></div>
+<div class="numero"><b>US$ 0,07</b><span>o minuto com vídeo na tabela oficial, consultada em 19/12/2026. Mais o backend.</span></div>
+<div class="numero"><b>18/12/2026</b><span>o dia do lançamento, no registro de mudanças da API e nas notas do ChatGPT.</span></div>
+</div>
+<p class="sub fonte">Fontes: página do modelo, página de preços e notas do ChatGPT (links em "De onde vem"). Testes: pasta tests do kit.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Não, para usar no celular: copie uma receita e cole no ChatGPT. Programar só entra se você quiser pôr o GPT-Live no seu site ou app.</p></details>
+<details><summary>Funciona no ChatGPT grátis?</summary><p>Só a voz. Segundo as notas da OpenAI de 18/12/2026, Free e Go usam o Live 1.2 só no áudio; câmera e tela são do Plus e do Pro.</p></details>
+<details><summary>Funciona no computador?</summary><p>A câmera e a tela, não: só nos apps de iOS e Android. No computador, a conversa é só por voz.</p></details>
+<details><summary>As receitas existem em inglês e espanhol?</summary><p>Sim. Cada receita tem as três versões no kit, e as páginas em inglês e espanhol deste guia mostram a versão de cada idioma.</p></details>
+<details><summary>Posso usar no meu negócio?</summary><p>Sim. Escolha o formato (página web, app ou telefone), faça a conta com a tabela de preço e deixe permissões, confirmações e registros no seu sistema, como pede a OpenAI. O README traz a lista curta do que conferir antes de pôr no ar.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>O que você faria com uma IA olhando junto?</h2>
+<p>O kit gptlive12 é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="#receitas">As 8 receitas</a><a href="https://github.com/inematds/gptlive12/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/gptlive12" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>gptlive12 · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/gptlive12" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='gptlive12-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

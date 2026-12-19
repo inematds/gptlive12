@@ -83,7 +83,10 @@ No app do ChatGPT entra no plano. Fonte: página oficial de preços, consultada 
 Ele amostra e reduz os quadros do vídeo: pode perder movimento rápido, ler errado texto pequeno e dizer que você fez um
 passo que pulou. Não use para gás, eletricidade, remédio ou qualquer passo de segurança sem conferência humana.
 
-## Fontes
+## Baseado em (documentação oficial da OpenAI)
+
+O kit não é oficial da OpenAI: as receitas, o conferidor e as contas são nossos, a partir das páginas abaixo (consultadas em 19/12/2026). Se a documentação mudar, vale a documentação.
+
 
 - Modelo: https://developers.openai.com/api/docs/models/gpt-live-1.2
 - Preços: https://developers.openai.com/api/docs/pricing

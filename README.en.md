@@ -1,6 +1,6 @@
 # gptlive12 — the AI that sees you, hears you, and talks at the same time (GPT-Live-1.2)
 
-[![gptlive12](guia/assets/banner.jpg)](https://inematds.github.io/gptlive12/guia/)
+[![gptlive12](guia/assets/banner-en.jpg)](https://inematds.github.io/gptlive12/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -15,7 +15,7 @@ Just copy a recipe to use it. The kit requires Python 3, and the web example req
 
 ## 📖 User guide
 
-Full guide **https://inematds.github.io/gptlive12/guia/**
+Full guide **https://inematds.github.io/gptlive12/guia/en/**
 
 Build from scratch with [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
@@ -83,7 +83,10 @@ Usage in the ChatGPT app is covered by your plan. The rates come from the offici
 The model samples video frames and lowers their resolution. It can miss fast movement, misread small text, or say you completed a
 step you skipped. Use it for gas, electrical work, medication, or any safety-critical step only with human verification.
 
-## Sources
+## Based on (official OpenAI documentation)
+
+The kit is not an official OpenAI product. We created the recipes, the checker, and the calculations based on the pages below (accessed December 19, 2026). If the documentation changes, follow the updated documentation.
+
 
 - Model https://developers.openai.com/api/docs/models/gpt-live-1.2
 - Pricing https://developers.openai.com/api/docs/pricing

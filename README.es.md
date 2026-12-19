@@ -1,6 +1,6 @@
 # gptlive12 — la IA que te ve, te oye y habla al mismo tiempo (GPT-Live-1.2)
 
-[![gptlive12](guia/assets/banner.jpg)](https://inematds.github.io/gptlive12/guia/)
+[![gptlive12](guia/assets/banner-es.jpg)](https://inematds.github.io/gptlive12/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -15,7 +15,7 @@ Las recetas se pueden copiar directamente. Para usar el kit necesitas Python 3 y
 
 ## 📖 Guía de uso
 
-Consulta la guía completa en **https://inematds.github.io/gptlive12/guia/**
+Consulta la guía completa en **https://inematds.github.io/gptlive12/guia/es/**
 
 Para construirlo desde cero, consulta [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
@@ -83,7 +83,10 @@ En la app de ChatGPT, el uso está incluido en el plan. La fuente es la página 
 El modelo usa una muestra de los fotogramas del vídeo y los reduce. Puede pasar por alto movimientos rápidos, leer mal texto pequeño y decir que realizaste un
 paso que omitiste. Evita usarlo para tareas con gas, electricidad, medicamentos o cualquier paso que afecte a la seguridad sin verificación humana.
 
-## Fuentes
+## Basado en (documentación oficial de OpenAI)
+
+El kit no es un producto oficial de OpenAI. Elaboramos las recetas, el verificador y los cálculos a partir de las páginas que figuran abajo (consultadas el 19 de diciembre de 2026). Si la documentación cambia, se debe seguir la versión actualizada.
+
 
 - Modelo de OpenAI — https://developers.openai.com/api/docs/models/gpt-live-1.2
 - Tarifas oficiales — https://developers.openai.com/api/docs/pricing
