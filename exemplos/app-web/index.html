@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gptlive12 — conversa ao vivo com câmera</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;background:#0c0c10;color:#e9e9ee;max-width:760px;margin:2rem auto;padding:0 1rem}
+  button{font:inherit;padding:.6rem 1rem;border-radius:10px;border:0;margin:.2rem;cursor:pointer;background:#FACC15;color:#1a1206}
+  button:disabled{opacity:.4;cursor:default}
+  #custo{font:600 1.4rem/1.2 ui-monospace,monospace;color:#FACC15}
+  #fala{background:#16161e;border:1px solid #272730;border-radius:14px;padding:1rem;min-height:8rem;white-space:pre-wrap}
+  small{color:#9a9aa6}
+</style>
+</head>
+<body>
+<h1>Conversa ao vivo (GPT-Live-1.2)</h1>
+<p><small>Exemplo do kit gptlive12. O prompt vem do <code>sessao.json</code> gerado pelo kit. Custo estimado pela tabela oficial
+(US$ 0,05/min áudio, 0,07/min com vídeo), sem o backend.</small></p>
+<button id="iniciar">Começar</button>
+<button id="camera" disabled>Ligar câmera</button>
+<button id="encerrar" disabled>Encerrar</button>
+<p id="status" role="status"></p>
+<p>Custo estimado da sessão: <span id="custo">US$ 0,0000</span> <small id="modo"></small></p>
+<div id="fala"></div>
+<audio id="voz" autoplay controls></audio>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const PRECO = { audio: 0.05 / 60, video: 0.07 / 60 }; // US$ por segundo (preços de 19/12/2026)
+let peer, events, microfone, video, cameraTrack, pronto = false, fechou = false;
+let gasto = 0, relogio;
+const linhas = { voce: "", ia: "" };
+
+function mostrarCusto() {
+  $("custo").textContent = "US$ " + gasto.toFixed(4).replace(".", ",");
+  $("modo").textContent = cameraTrack ? "(com vídeo)" : "(só áudio)";
+}
+function contar() { // a cada segundo, soma pelo modo atual (a OpenAI cobra por segundo)
+  relogio = setInterval(() => { gasto += cameraTrack ? PRECO.video : PRECO.audio; mostrarCusto(); }, 1000);
+}
+function avisar(texto) { // conta ao modelo que a câmera mudou, sem fazer ele falar
+  if (events?.readyState !== "open") return;
+  events.send(JSON.stringify({ type: "session.thinking.append", event_id: crypto.randomUUID(), delegation_id: null, content: texto }));
+}
+function escrever() { $("fala").textContent = "Você: " + linhas.voce.slice(-400) + "\n\nIA: " + linhas.ia.slice(-400); }
+
+async function desligarCamera() {
+  cameraTrack?.stop(); cameraTrack = undefined;
+  try { await video?.sender.replaceTrack(null); } catch {}
+  $("camera").textContent = "Ligar câmera"; mostrarCusto();
+  avisar("A pessoa desligou a câmera. A última imagem pode estar velha.");
+}
+
+$("camera").onclick = async () => {
+  if (!pronto || !video) return;
+  if (cameraTrack) return desligarCamera();
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    cameraTrack = s.getVideoTracks()[0];
+    await video.sender.replaceTrack(cameraTrack);
+    cameraTrack.addEventListener("ended", desligarCamera);
+    $("camera").textContent = "Desligar câmera"; mostrarCusto();
+    avisar("A pessoa ligou a câmera.");
+  } catch { $("status").textContent = "Não deu para ligar a câmera. Dá para continuar só no áudio."; }
+};
+
+function limpar() {
+  clearInterval(relogio);
+  cameraTrack?.stop(); cameraTrack = undefined;
+  microfone?.getTracks().forEach((t) => t.stop());
+  events?.close(); peer?.close();
+  pronto = false; $("iniciar").disabled = false; $("encerrar").disabled = true; $("camera").disabled = true;
+}
+
+$("iniciar").onclick = async () => {
+  $("iniciar").disabled = true; fechou = false; gasto = 0; $("status").textContent = "Conectando…";
+  try {
+    peer = new RTCPeerConnection();
+    peer.ontrack = (e) => { $("voz").srcObject = new MediaStream([e.track]); };
+    microfone = await navigator.mediaDevices.getUserMedia({ audio: true });
+    microfone.getAudioTracks().forEach((t) => peer.addTrack(t, microfone));
+    video = peer.addTransceiver("video", { direction: "sendonly" }); // negocia vídeo ANTES da oferta, câmera só depois
+    events = peer.createDataChannel("oai-events");
+    events.onmessage = ({ data }) => {
+      const ev = JSON.parse(data);
+      if (ev.type === "session.started") {
+        pronto = true; $("encerrar").disabled = false; $("camera").disabled = false;
+        $("status").textContent = "Conectado. Pode falar."; contar();
+      } else if (ev.type === "session.input_transcript.delta") { linhas.voce += ev.delta; escrever(); }
+      else if (ev.type === "session.output_transcript.delta") { linhas.ia += ev.delta; escrever(); }
+      else if (ev.type === "session.closed") {
+        fechou = true; console.log("uso final da sessão", ev.usage); $("status").textContent = "Conversa encerrada."; limpar();
+      }
+    };
+    const oferta = await peer.createOffer();
+    await peer.setLocalDescription(oferta);
+    await new Promise((ok) => {
+      if (peer.iceGatheringState === "complete") return ok();
+      const t = setTimeout(ok, 10000);
+      peer.addEventListener("icegatheringstatechange", () => { if (peer.iceGatheringState === "complete") { clearTimeout(t); ok(); } });
+    });
+    // O seu servidor troca a oferta por POST /v1/live/sessions. Esse POST já inicia a sessão:
+    // não mande session.start pelo canal de dados.
+    const r = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sdp: peer.localDescription.sdp }) });
+    if (!r.ok) throw new Error(await r.text());
+    const res = await r.json();
+    await peer.setRemoteDescription({ type: "answer", sdp: res.transport.sdp });
+  } catch (e) { $("status").textContent = String(e.message || e); limpar(); }
+};
+
+$("encerrar").onclick = () => { // fecha pelo evento para receber o uso final; mutar o microfone NÃO para a cobrança
+  if (!pronto) return;
+  events.send(JSON.stringify({ type: "session.close" }));
+  setTimeout(() => { if (!fechou) { $("status").textContent = "Encerrada sem o uso final."; limpar(); } }, 15000);
+};
+</script>
+</body>
+</html>

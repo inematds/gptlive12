@@ -1,0 +1,9 @@
+{
+  "name": "gptlive12-app-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemplo mínimo: navegador + câmera conversando com o GPT-Live-1.2 por WebRTC",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "express": "^5.1.0", "openai": "latest" }
+}
