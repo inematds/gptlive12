@@ -1,0 +1,25 @@
+{
+ "versao": 1,
+ "videos": [
+  {
+   "id": "s5V3fzRxXUk",
+   "tipo": "short",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "GPT-Live-1.2: seu agente agora vê pela câmera e fala ao vivo (kit GPT Live doze) #shorts",
+   "data": "2026-12-23",
+   "canal": "",
+   "fonte": "manual"
+  },
+  {
+   "id": "U58sKPURvdQ",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "GPT-Live-1.2: a IA agora te vê. Como pôr no seu app e quanto custa de verdade (kit GPT Live doze)",
+   "data": "2026-12-23",
+   "canal": "",
+   "fonte": "auto"
+  }
+ ]
+}
