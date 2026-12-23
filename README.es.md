@@ -17,6 +17,8 @@ Las recetas se pueden copiar directamente. Para usar el kit necesitas Python 3 y
 
 Consulta la guía completa en **https://inematds.github.io/gptlive12/guia/es/**
 
+🎬 Video (en portugués): https://www.youtube.com/watch?v=s5V3fzRxXUk
+
 Para construirlo desde cero, consulta [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Solicitud para pegar en tu IA

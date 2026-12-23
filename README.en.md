@@ -17,6 +17,8 @@ Just copy a recipe to use it. The kit requires Python 3, and the web example req
 
 Full guide **https://inematds.github.io/gptlive12/guia/en/**
 
+🎬 Video (in Portuguese): https://www.youtube.com/watch?v=s5V3fzRxXUk
+
 Build from scratch with [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Request to paste into your AI

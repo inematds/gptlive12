@@ -17,6 +17,8 @@ Para as receitas basta copiar; para o kit, Python 3; para o exemplo web, Node e 
 
 Guia completo: **https://inematds.github.io/gptlive12/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=s5V3fzRxXUk
+
 Construir do zero: [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PLAYBOOK.es.md)
 
 ## Pedido para colar na sua IA
