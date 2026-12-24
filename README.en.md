@@ -29,6 +29,8 @@ Use o kit gptlive12 (https://github.com/inematds/gptlive12) para me ajudar a mon
 
 ## What's in the kit
 
+This kit helps you use an AI on your phone or add it to your app. It listens, talks, and sees through the camera, and the kit gives you ready-to-use prompts and an upfront cost estimate.
+
 | Component | Command | What it does |
 |---|---|---|
 | Recipes | `python3 -m kit receitas` · `python3 -m kit receita treino --lingua pt` | 8 ready-to-use recipes (workouts, guitar, drawing, reading, repairs, cooking, support, and interviews) with a prompt, camera guidance, precautions, and backend settings |

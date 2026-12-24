@@ -29,6 +29,8 @@ Usa el kit gptlive12 (https://github.com/inematds/gptlive12) para ayudarme a pre
 
 ## Qué incluye el kit
 
+Este kit te ayuda a usar en tu celular o integrar en tu app una IA que escucha, habla y ve lo que muestra tu cámara, con instrucciones listas para usar y una estimación del costo por adelantado.
+
 | Componente | Comando | Qué hace |
 |---|---|---|
 | Recetas | `python3 -m kit receitas` · `python3 -m kit receita treino --lingua pt` | 8 casos listos para usar (entrenamiento, guitarra, dibujo, lectura, reparaciones, cocina, asistencia y entrevistas), con prompt, indicaciones para la cámara, precauciones y backend |

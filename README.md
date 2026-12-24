@@ -29,6 +29,8 @@ Use o kit gptlive12 (https://github.com/inematds/gptlive12) para me ajudar a mon
 
 ## O que vem no kit
 
+Este kit serve para você usar no celular, ou pôr no seu app, uma IA que ouve, fala e vê pela câmera, com prompts prontos e o custo estimado antes.
+
 | Peça | Comando | O que faz |
 |---|---|---|
 | Receitas | `python3 -m kit receitas` · `python3 -m kit receita treino --lingua pt` | 8 usos prontos (treino, violão, desenho, leitura, conserto, cozinha, suporte, entrevista) com prompt, câmera, cuidado e backend |
