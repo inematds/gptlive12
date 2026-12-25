@@ -27,6 +27,14 @@ Construir do zero: [PLAYBOOK.md](PLAYBOOK.md) · [EN](PLAYBOOK.en.md) · [ES](PL
 Use o kit gptlive12 (https://github.com/inematds/gptlive12) para me ajudar a montar uma conversa ao vivo com o GPT-Live-1.2 (voz + câmera). Primeiro me pergunte: o que eu quero que ele acompanhe, se precisa ver (câmera) ou só ouvir, e quão rigoroso ele deve ser. Depois escreva o prompt da sessão com cinco partes: o papel ("você é…"), quando me interromper, quando ficar quieto e esperar, o que fazer se não enxergar (pedir para aproximar ou mudar o ângulo) e o que nunca afirmar sem ver. Até 180 palavras. Diga onde pôr a câmera, qual speech_eagerness usar (low, medium ou high) e quanto custa por hora pela tabela oficial (US$ 0,05/min só áudio, 0,07/min com vídeo, 0,02/min em standby, backend à parte). Se você puder rodar programas aqui, baixe o kit e confira com: python3 -m kit conferir "<o prompt>". Meu caso é:
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. No celular, a conversa entra no seu plano do ChatGPT; para usar a câmera, ele precisa ser Plus ou Pro. No seu app, a OpenAI cobra por uso: US$ 0,07 o minuto com vídeo, mais o backend (tabela consultada em 19/12/2026).
+
+- **🧠 IA:** No app do ChatGPT, a IA ouve, fala e vê pela câmera. Usa o seu plano, sem cobrança por minuto. Free e Go têm só a voz.
+- **⚙️ Programa, sem IA:** Receitas, nota do prompt, conta de custo e arquivo da sessão rodam no seu computador, sem IA e sem gastar nada.
+- **🔌 Serviço externo:** Só para o seu app: a API da OpenAI cobra US$ 0,05/min só com áudio e US$ 0,07/min com vídeo. O backend é à parte (tabela de 19/12/2026).
+
 ## O que vem no kit
 
 Este kit serve para você usar no celular, ou pôr no seu app, uma IA que ouve, fala e vê pela câmera, com prompts prontos e o custo estimado antes.
